@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>议程设置 · 声波实验室｜传播学交互讲解</title>
+<style>
+:root{
+  --paper:#f7f4ec; --paper-2:#efe9da; --paper-3:#e6dec9;
+  --ink:#2f2b26; --ink-2:#595247; --ink-3:#8b8272;
+  --line:#cfc5ae; --line-soft:#ded5c0;
+  --reality:#6f8fb0; --media:#c65b4e; --public:#3f806e; --gold:#bb9137;
+  --shadow:0 10px 34px rgba(70,58,34,.10);
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","STSong",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Helvetica Neue",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper); color:var(--ink); font-family:var(--sans);
+  line-height:1.75; -webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(rgba(160,145,110,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(160,145,110,.05) 1px,transparent 1px);
+  background-size:26px 26px;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:700;line-height:1.35}
+a{color:var(--public);text-decoration:none;border-bottom:1px dotted var(--public)}
+a:hover{color:var(--media);border-color:var(--media)}
+.mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+  background:radial-gradient(ellipse at 78% 12%,rgba(198,91,78,.08),transparent 46%),
+    radial-gradient(ellipse at 12% 88%,rgba(63,128,110,.07),transparent 46%),var(--paper)}
+.hero-inner{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;
+  padding:72px 0 60px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.18em;
+  color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;
+  background:rgba(255,255,255,.5)}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--media);display:inline-block;
+  box-shadow:0 0 0 4px rgba(198,91,78,.14)}
+.hero h1{font-size:clamp(34px,5vw,58px);margin:20px 0 14px;letter-spacing:.02em}
+.hero h1 em{font-style:normal;color:var(--media)}
+.lead{font-family:var(--serif);font-size:clamp(17px,2.2vw,22px);color:var(--ink-2);max-width:640px}
+.quote{margin-top:22px;padding:14px 18px;border-left:3px solid var(--gold);
+  background:rgba(187,145,55,.08);border-radius:0 10px 10px 0;font-size:14px;color:var(--ink-2)}
+.quote small{display:block;color:var(--ink-3);margin-top:6px;font-family:var(--serif)}
+.hero-art{position:relative;height:280px}
+#heroWave{width:100%;height:100%;display:block}
+
+/* ---------- SECTION ---------- */
+section{padding:66px 0;border-bottom:1px solid var(--line-soft)}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:30px}
+.sec-num{font-family:var(--serif);font-size:14px;color:var(--gold);letter-spacing:.2em}
+.sec-head h2{font-size:clamp(24px,3.4vw,34px)}
+.sec-head .en{font-size:12px;letter-spacing:.16em;color:var(--ink-3);text-transform:uppercase}
+
+/* 理论速览 */
+.intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:start}
+.flow-svg{width:100%;height:auto;background:rgba(255,255,255,.5);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow)}
+.concept-cards{display:grid;gap:14px}
+.ccard{border:1px solid var(--line);background:rgba(255,255,255,.55);border-radius:var(--radius);
+  padding:18px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.ccard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,var(--gold))}
+.ccard h3{font-size:17px;margin-bottom:6px}
+.ccard p{font-size:13.5px;color:var(--ink-2)}
+
+/* 时间线 */
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:38px;position:relative}
+.timeline::before{content:"";position:absolute;left:8%;right:8%;top:11px;height:1px;background:var(--line)}
+.tl{position:relative;text-align:center;padding-top:34px;font-size:12.5px;color:var(--ink-2)}
+.tl::before{content:"";position:absolute;top:5px;left:50%;transform:translateX(-50%);
+  width:13px;height:13px;border-radius:50%;background:var(--paper);border:2px solid var(--c,var(--gold));z-index:1}
+.tl b{display:block;font-family:var(--serif);font-size:15px;color:var(--ink);margin-bottom:3px}
+
+/* ---------- LAB (参考降噪耳机实验台) ---------- */
+.lab-shell{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.66);
+  box-shadow:var(--shadow);overflow:hidden}
+.stage-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  padding:11px 18px;border-bottom:1px solid var(--line-soft);background:rgba(239,233,218,.45)}
+.stage-bar .grp{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.stage-bar .lbl{font-size:11.5px;color:var(--ink-3);margin-right:2px}
+.vbtn{font-family:var(--sans);font-size:11.5px;padding:5px 11px;border:1px solid var(--line);
+  border-radius:7px;background:var(--paper);color:var(--ink-2);cursor:pointer;transition:.15s}
+.vbtn:hover{background:var(--paper-2)}
+.vbtn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.device-stage{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(239,233,218,.25));
+  overflow:hidden;touch-action:none;cursor:grab}
+.device-stage:active{cursor:grabbing}
+.device-stage svg{display:block;width:100%;height:auto}
+.stage-hint{position:absolute;left:16px;bottom:12px;font-size:11px;color:var(--ink-3);
+  display:flex;align-items:center;gap:6px;pointer-events:none}
+.stage-hint::before{content:"";width:6px;height:6px;border-radius:50%;border:1px solid var(--ink-3)}
+.stage-angle{position:absolute;right:18px;bottom:12px;font-size:10.5px;color:var(--ink-3);
+  text-align:right;pointer-events:none;line-height:1.5}
+.svg-part{cursor:pointer;transition:filter .2s}
+.svg-part:hover{filter:brightness(1.06)}
+.svg-part.sel .hit{fill:rgba(198,91,78,.13);stroke:var(--media);stroke-width:2}
+.callout-line{stroke:var(--media);stroke-width:1.3;stroke-dasharray:5 4;fill:none;opacity:0;
+  transition:opacity .25s}
+.callout-line.show{opacity:1}
+.callout-box{opacity:0;transition:opacity .25s;pointer-events:none}
+.callout-box.show{opacity:1}
+
+.panel{background:rgba(246,242,232,.72);border-top:1px solid var(--line-soft);padding:14px 18px 16px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-2);padding-bottom:12px;
+  border-bottom:1px solid var(--line-soft);margin-bottom:12px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.panel-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pbtn{font-family:var(--sans);font-size:12px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);
+  background:var(--paper);color:var(--ink-2);cursor:pointer;transition:.15s}
+.pbtn:hover{background:var(--paper-2)}
+.pbtn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pbtn.dark:hover{opacity:.85}
+.pbtn.danger{background:var(--media);color:#fff;border-color:var(--media)}
+.pbtn.danger:hover{opacity:.85}
+.meter{display:flex;align-items:baseline;gap:12px;margin:14px 0 12px;flex-wrap:wrap}
+.meter .big{font-family:var(--serif);font-size:38px;font-weight:700;color:var(--ink);line-height:1}
+.meter .unit{font-family:var(--serif);font-size:15px;color:var(--ink-2)}
+.meter .desc{font-size:11.5px;color:var(--ink-3)}
+.slider-row{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:6px}
+.slider-row .sblock label{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-2);margin-bottom:8px}
+.slider-row .sblock label b{font-family:var(--serif);font-size:14px;color:var(--ink)}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:4px;border-radius:4px;
+  background:var(--paper-3);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;
+  background:#5b7fb0;border:3px solid var(--paper);box-shadow:0 1px 4px rgba(0,0,0,.2);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#5b7fb0;
+  border:3px solid var(--paper);cursor:pointer}
+
+.issue-picks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.pick{font-size:12.5px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;
+  background:var(--paper);cursor:pointer;transition:.2s;display:flex;align-items:center;gap:6px}
+.pick i{width:8px;height:8px;border-radius:50%}
+.pick:hover{background:var(--paper-2)}
+.pick.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}
+
+.rank-wrap{padding:20px 22px 26px;border-top:1px solid var(--line-soft);background:rgba(246,242,232,.6)}
+.rank-title{font-family:var(--serif);font-weight:700;font-size:15px;margin-bottom:14px;display:flex;
+  justify-content:space-between;align-items:baseline}
+.rank-title small{font-family:var(--sans);font-weight:400;font-size:11px;color:var(--ink-3)}
+#rankList{display:flex;flex-direction:column}
+.rank-row{display:grid;grid-template-columns:86px 1fr 52px;gap:12px;align-items:center;margin-bottom:9px;
+  font-size:12.5px;transition:transform .55s cubic-bezier(.22,.61,.36,1);will-change:transform}
+.rank-row.lead .rank-name{font-weight:700;color:var(--ink)}
+.rank-row.lead .rank-val{color:var(--media)}
+.rank-name{color:var(--ink-2);white-space:nowrap}
+.rank-bar{height:11px;background:var(--paper-3);border-radius:6px;overflow:hidden}
+.rank-fill{height:100%;border-radius:6px;width:0;transition:width .18s ease-out}
+.rank-val{text-align:right;font-family:var(--serif);color:var(--ink);font-size:13px}
+.note{font-size:11.5px;color:var(--ink-3);margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.note a{font-size:11px}
+.part-detail{margin-top:16px;padding:16px 20px;border:1px dashed var(--line);border-radius:12px;
+  background:var(--paper-2);font-size:13.5px;color:var(--ink-2);min-height:64px}
+.part-detail b{color:var(--ink);font-family:var(--serif)}
+
+/* ---------- THEATER ---------- */
+.theater-shell{border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.62);
+  box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:1.5fr .85fr}
+.stage{padding:18px;position:relative}
+#stageCanvas{width:100%;height:340px;display:block;border-radius:12px;background:var(--paper-2)}
+.theater-side{padding:22px;border-left:1px solid var(--line-soft);display:flex;flex-direction:column;gap:16px}
+.scene-text{font-family:var(--serif);font-size:16px;min-height:52px;line-height:1.7}
+.scene-count{font-size:12px;color:var(--ink-3);letter-spacing:.1em}
+.rec-status{font-size:12px;color:var(--ink-2);min-height:18px}
+video#recVideo{width:100%;border-radius:10px;border:1px solid var(--line);display:none;margin-top:8px;background:#000}
+.dl{display:inline-block;font-size:12px;padding:7px 12px;border:1px solid var(--public);border-radius:8px;
+  color:var(--public);cursor:pointer}
+.dl:hover{background:rgba(63,128,110,.1)}
+
+/* ---------- LAYERS ---------- */
+.layer-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.layer-card{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.55);padding:24px;
+  box-shadow:var(--shadow)}
+.layer-card h3{font-size:19px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.layer-card h3 span{font-family:var(--serif);font-size:13px;color:#fff;background:var(--c);
+  width:28px;height:28px;border-radius:50%;display:grid;place-items:center}
+.layer-card .sub{font-size:12px;color:var(--ink-3);letter-spacing:.08em;margin-bottom:14px}
+.layer-svg{width:100%;height:120px;margin:10px 0}
+.layer-card p{font-size:13.5px;color:var(--ink-2)}
+.evo{margin-top:26px;padding:20px 24px;border:1px dashed var(--line);border-radius:14px;
+  background:var(--paper-2);font-size:13.5px;color:var(--ink-2)}
+.evo b{color:var(--media)}
+
+/* ---------- QUIZ ---------- */
+.quiz{display:grid;gap:18px;max-width:820px}
+.q{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.55);padding:20px 22px}
+.q h3{font-size:16px;margin-bottom:14px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;font-family:var(--sans);font-size:13.5px;padding:10px 14px;border:1px solid var(--line);
+  border-radius:9px;background:var(--paper);cursor:pointer;transition:.15s;color:var(--ink-2)}
+.opt:hover{background:var(--paper-2)}
+.opt.right{border-color:var(--public);background:rgba(63,128,110,.12);color:var(--public);font-weight:700}
+.opt.wrong{border-color:var(--media);background:rgba(198,91,78,.10);color:var(--media)}
+.expl{display:none;margin-top:12px;font-size:12.5px;color:var(--ink-2);padding:12px 14px;
+  background:var(--paper-2);border-radius:9px;border-left:3px solid var(--gold)}
+.expl.show{display:block}
+
+/* ---------- FOOTER ---------- */
+footer{padding:44px 0 60px;font-size:12px;color:var(--ink-3)}
+.foot-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:30px}
+footer h4{font-size:14px;color:var(--ink-2);margin-bottom:12px;font-family:var(--serif)}
+footer ul{list-style:none;line-height:2}
+footer li::before{content:"· ";color:var(--gold)}
+
+@media(max-width:820px){
+  .hero-inner,.intro-grid,.lab-grid,.theater-shell,.layer-grid,.foot-grid{grid-template-columns:1fr}
+  .hero-art{height:180px}
+  .wave-col{border-right:none;border-bottom:1px solid var(--line-soft)}
+  .theater-side{border-left:none;border-top:1px solid var(--line-soft)}
+  .timeline{grid-template-columns:repeat(2,1fr);gap:22px 0}
+  .timeline::before{display:none}
+  .part-cards{grid-template-columns:1fr}
+  section{padding:48px 0}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="badge"><i></i>VIBE CODING · 传播学交互讲解</span>
+      <h1>议程设置 <em>·</em> 声波实验室</h1>
+      <p class="lead">当世界有太多声音，媒介决定把哪一支推到麦克风前。转动旋钮，亲眼看"重要的事"如何被制造出来。</p>
+      <div class="quote">
+        "在大多数时候，报纸在告诉人们'怎样想'上或许并不成功，但在告诉读者'想什么'上却惊人的成功。"
+        <small>—— 伯纳德·科恩（Bernard Cohen, 1963）《报纸与外交政治》</small>
+      </div>
+    </div>
+    <div class="hero-art"><canvas id="heroWave"></canvas></div>
+  </div>
+</header>
+
+<main>
+<!-- ============ 1 理论速览 ============ -->
+<section id="intro">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><h2>理论速览</h2><span class="en">The Idea</span></div>
+    <div class="intro-grid">
+      <svg class="flow-svg" viewBox="0 0 620 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="议程设置流程图">
+        <defs>
+          <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#8b8272"/>
+          </marker>
+        </defs>
+        <rect x="18" y="16" width="584" height="268" rx="14" fill="none" stroke="#ded5c0" stroke-dasharray="5 4"/>
+        <text x="34" y="40" font-size="12" fill="#8b8272" font-family="serif">拟态环境（李普曼）：我们并非面对世界本身，而是面对媒介描绘的"图景"</text>
+
+        <g>
+          <rect x="34" y="112" width="140" height="76" rx="12" fill="#eef3f8" stroke="#6f8fb0" stroke-width="2"/>
+          <text x="104" y="143" text-anchor="middle" font-size="16" font-family="serif" fill="#2f2b26">现实世界</text>
+          <text x="104" y="166" text-anchor="middle" font-size="11" fill="#595247">无数议题 · 平等嘈杂</text>
+        </g>
+        <g>
+          <rect x="240" y="112" width="140" height="76" rx="12" fill="#fbeceb" stroke="#c65b4e" stroke-width="2"/>
+          <text x="310" y="143" text-anchor="middle" font-size="16" font-family="serif" fill="#2f2b26">媒介议程</text>
+          <text x="310" y="166" text-anchor="middle" font-size="11" fill="#595247">把关 · 选择 · 突出</text>
+        </g>
+        <g>
+          <rect x="446" y="112" width="140" height="76" rx="12" fill="#eaf3ef" stroke="#3f806e" stroke-width="2"/>
+          <text x="516" y="143" text-anchor="middle" font-size="16" font-family="serif" fill="#2f2b26">公众议程</text>
+          <text x="516" y="166" text-anchor="middle" font-size="11" fill="#595247">"大家都在谈的事"</text>
+        </g>
+        <line x1="178" y1="150" x2="234" y2="150" stroke="#8b8272" stroke-width="2" marker-end="url(#arrow)"/>
+        <line x1="384" y1="150" x2="440" y2="150" stroke="#8b8272" stroke-width="2" marker-end="url(#arrow)"/>
+        <text x="206" y="139" text-anchor="middle" font-size="10" fill="#8b8272">选择</text>
+        <text x="412" y="139" text-anchor="middle" font-size="10" fill="#8b8272">转移</text>
+
+        <path d="M516,196 C516,240 310,250 310,205" fill="none" stroke="#bb9137" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+        <text x="412" y="248" text-anchor="middle" font-size="11" fill="#bb9137" font-family="serif">显著性（salience）从媒介转移给公众</text>
+        <text x="310" y="274" text-anchor="middle" font-size="11" fill="#595247">核心：媒介不能决定你怎么想，却能决定你想什么</text>
+      </svg>
+
+      <div class="concept-cards">
+        <div class="ccard" style="--c:var(--gold)">
+          <h3>谁提出的？</h3>
+          <p>1968 年美国总统大选期间，麦库姆斯（Maxwell McCombs）与肖（Donald Shaw）在北卡罗来纳州"教堂山镇研究"中发现：媒介议程与公众议程高度相关。1972 年论文《大众传播媒介的议程设置功能》正式发表。</p>
+        </div>
+        <div class="ccard" style="--c:var(--media)">
+          <h3>核心命题</h3>
+          <p>大众传播具有为公众"设置议事日程"的功能：传媒以赋予议题不同<strong>显著性</strong>的方式，影响人们对"大事"及其重要性的判断——不是改变态度，而是改变关注的顺序。</p>
+        </div>
+        <div class="ccard" style="--c:var(--public)">
+          <h3>两个层次</h3>
+          <p>第一层（客体议程）：让你<strong>关注什么</strong>；第二层（属性议程，1997）：让你<strong>怎样理解</strong>它——媒介不仅告诉你去想某个对象，还告诉你该关注它的哪些属性。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl" style="--c:var(--ink-3)"><b>1920s</b>李普曼<br>拟态环境</div>
+      <div class="tl" style="--c:var(--gold)"><b>1963</b>科恩<br>提出猜想</div>
+      <div class="tl" style="--c:var(--media)"><b>1968</b>教堂山镇<br>实证研究</div>
+      <div class="tl" style="--c:var(--public)"><b>1972</b>理论<br>正式诞生</div>
+      <div class="tl" style="--c:var(--reality)"><b>1997→</b>属性议程<br>与网络议程</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 声波实验台 ============ -->
+<section id="lab">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2>核心实验：议程设置声波台</h2><span class="en">Interactive Lab</span></div>
+    <p style="max-width:780px;color:var(--ink-2);font-size:14px;margin-bottom:24px">
+      参考"降噪耳机"实验台：耳机代表<strong>公众的耳朵</strong>，示波器里三轨分别是<strong>现实议题声、媒介议程声、公众认知声</strong>。点选设备部件看功能说明，调节旋钮与滑杆，观察"重要的事"如何被推到公众面前。
+    </p>
+
+    <div class="lab-shell">
+      <!-- 视角切换栏 -->
+      <div class="stage-bar">
+        <div class="grp"><span class="lbl">观察角度</span>
+          <button class="vbtn on" data-view="default">默认</button>
+          <button class="vbtn" data-view="front">正面</button>
+          <button class="vbtn" data-view="side">侧面</button>
+          <button class="vbtn" data-view="top">俯视</button>
+          <button class="vbtn" data-view="close">近景</button>
+        </div>
+        <button class="vbtn" id="autoRotate">⟳ 自动环绕</button>
+      </div>
+
+      <!-- 设备舞台 -->
+      <div class="device-stage" id="deviceStage">
+        <svg id="deviceSvg" viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="议程设置声波实验台：耳机连接示波器">
+          <defs>
+            <linearGradient id="baseG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f3ecda"/><stop offset="1" stop-color="#ded3b9"/>
+            </linearGradient>
+            <linearGradient id="caseG" x1="0" y1="0" x2="0.25" y2="1">
+              <stop offset="0" stop-color="#faf6ea"/><stop offset="1" stop-color="#e2dac5"/>
+            </linearGradient>
+            <linearGradient id="cupG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ece6f3"/><stop offset="1" stop-color="#cdc2dd"/>
+            </linearGradient>
+            <linearGradient id="screenG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2c4666"/><stop offset="1" stop-color="#1a2c44"/>
+            </linearGradient>
+            <radialGradient id="knobG" cx="0.35" cy="0.3">
+              <stop offset="0" stop-color="#f7e8bd"/><stop offset="1" stop-color="#c19a4e"/>
+            </radialGradient>
+            <pattern id="gridP" width="13" height="12" patternUnits="userSpaceOnUse">
+              <path d="M13 0 L0 0 0 12" fill="none" stroke="#5f7ea0" stroke-opacity="0.22" stroke-width="0.6"/>
+            </pattern>
+            <filter id="softSh" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="9" stdDeviation="11" flood-color="#6b5c3a" flood-opacity="0.17"/>
+            </filter>
+            <filter id="glowF"><feGaussianBlur stdDeviation="1.1" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+
+          <!-- 底座平台 -->
+          <g filter="url(#softSh)">
+            <polygon points="150,430 590,392 905,466 465,508" fill="url(#baseG)" stroke="#b6aa91" stroke-width="1.4"/>
+            <polygon points="150,430 465,508 465,524 150,446" fill="#d5cbb3" stroke="#b6aa91" stroke-width="1.2"/>
+            <polygon points="465,508 905,466 905,482 465,524" fill="#c9bfa7" stroke="#b6aa91" stroke-width="1.2"/>
+            <ellipse cx="185" cy="446" rx="9" ry="4" fill="#b6aa91"/>
+            <ellipse cx="870" cy="476" rx="9" ry="4" fill="#b6aa91"/>
+          </g>
+
+          <!-- ===== 支架 + 耳机（公众的耳朵）===== -->
+          <g class="svg-part" data-part="ear" data-name="公众的耳朵" data-ax="300" data-ay="216">
+            <rect class="hit" x="196" y="120" width="212" height="200" rx="16" fill="transparent" stroke="none"/>
+            <ellipse cx="300" cy="418" rx="47" ry="14" fill="#ddd2ba" stroke="#a89c84" stroke-width="1.3"/>
+            <ellipse cx="300" cy="414" rx="38" ry="10" fill="#ece4d1" stroke="#a89c84" stroke-width="1"/>
+            <rect x="294" y="150" width="12" height="262" rx="5" fill="#e5ddc9" stroke="#a89c84" stroke-width="1.3"/>
+            <rect x="290" y="145" width="20" height="12" rx="4" fill="#d5cab2" stroke="#a89c84" stroke-width="1"/>
+            <!-- 头梁 -->
+            <path d="M 232,206 C 228,104 372,104 372,206" fill="none" stroke="#c1b5d2" stroke-width="21" stroke-linecap="round"/>
+            <path d="M 232,206 C 228,104 372,104 372,206" fill="none" stroke="#f1ecf6" stroke-width="12" stroke-linecap="round"/>
+            <!-- 左耳罩（正面） -->
+            <g>
+              <ellipse cx="234" cy="232" rx="47" ry="59" fill="url(#cupG)" stroke="#a99cc0" stroke-width="1.7"/>
+              <ellipse cx="234" cy="232" rx="35" ry="46" fill="#f5f1e9" stroke="#b4a9c6" stroke-width="1.2"/>
+              <ellipse cx="234" cy="232" rx="23" ry="31" fill="#e7e0d1" stroke="#b4a9c6" stroke-width="1"/>
+              <circle cx="234" cy="232" r="9" fill="#d3c9df" stroke="#a99cc0" stroke-width="1"/>
+              <circle cx="234" cy="232" r="3" fill="#a99cc0"/>
+              <g fill="#c3b7d1">
+                <circle cx="222" cy="210" r="1.6"/><circle cx="246" cy="210" r="1.6"/>
+                <circle cx="222" cy="254" r="1.6"/><circle cx="246" cy="254" r="1.6"/>
+              </g>
+            </g>
+            <!-- 右耳罩（侧面） -->
+            <g transform="rotate(-10 370 228)">
+              <ellipse cx="370" cy="228" rx="43" ry="57" fill="url(#cupG)" stroke="#a99cc0" stroke-width="1.7"/>
+              <ellipse cx="370" cy="228" rx="31" ry="44" fill="#f5f1e9" stroke="#b4a9c6" stroke-width="1.2"/>
+              <ellipse cx="370" cy="228" rx="19" ry="29" fill="#e7e0d1" stroke="#b4a9c6" stroke-width="1"/>
+              <circle cx="370" cy="228" r="7" fill="#cdc2dd" stroke="#a99cc0" stroke-width="1"/>
+              <path d="M 350,196 L 350,260" stroke="#d8cfe4" stroke-width="2" opacity=".7"/>
+            </g>
+          </g>
+
+          <!-- 线缆 -->
+          <g class="svg-part" data-part="cable" data-name="传导通道" data-ax="520" data-ay="392">
+            <path class="hit" d="M 392,262 C 445,350 520,412 622,400" fill="none" stroke="transparent" stroke-width="22"/>
+            <path d="M 392,262 C 445,350 520,412 622,400" fill="none" stroke="#9b9283" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M 392,262 C 445,350 520,412 622,400" fill="none" stroke="#c7bda9" stroke-width="1.3" stroke-linecap="round"/>
+          </g>
+
+          <!-- ===== 示波器（媒介议程放大器）===== -->
+          <g class="svg-part" data-part="scope" data-name="媒介议程放大器" data-ax="748" data-ay="316">
+            <rect class="hit" x="596" y="208" width="310" height="188" rx="10" fill="transparent" stroke="none"/>
+            <!-- 顶面 / 右侧面 -->
+            <polygon points="602,238 624,216 902,216 880,238" fill="#f7f1e3" stroke="#a89c84" stroke-width="1.2"/>
+            <polygon points="880,238 902,216 902,368 880,390" fill="#dcd3bd" stroke="#a89c84" stroke-width="1.2"/>
+            <!-- 散热槽 -->
+            <g stroke="#bdb298" stroke-width="1">
+              <line x1="660" y1="226" x2="672" y2="226"/><line x1="680" y1="226" x2="692" y2="226"/>
+              <line x1="700" y1="226" x2="712" y2="226"/><line x1="720" y1="226" x2="732" y2="226"/>
+              <line x1="740" y1="226" x2="752" y2="226"/><line x1="760" y1="226" x2="772" y2="226"/>
+            </g>
+            <!-- 前面板 -->
+            <rect x="602" y="238" width="278" height="152" rx="7" fill="url(#caseG)" stroke="#a89c84" stroke-width="1.5"/>
+            <!-- 屏幕 -->
+            <rect x="622" y="254" width="238" height="104" rx="4" fill="#c9bfa8" stroke="#9c9079" stroke-width="1"/>
+            <rect x="626" y="258" width="230" height="96" rx="3" fill="url(#screenG)"/>
+            <rect x="626" y="258" width="230" height="96" fill="url(#gridP)" opacity=".55"/>
+            <!-- 三轨波形（JS 更新 d） -->
+            <g filter="url(#glowF)">
+              <path id="scopeWave1" d="" fill="none" stroke="#7ec9c9" stroke-width="1.7"/>
+              <path id="scopeWave2" d="" fill="none" stroke="#e0aa4e" stroke-width="1.7"/>
+              <path id="scopeWave3" d="" fill="none" stroke="#bcd8f0" stroke-width="2"/>
+            </g>
+            <text x="632" y="271" fill="#8fc0cf" font-size="9" font-family="monospace">01</text>
+            <text x="632" y="294" fill="#d9b06a" font-size="9" font-family="monospace">02</text>
+            <text x="632" y="317" fill="#a9c8e4" font-size="9" font-family="monospace">03</text>
+            <!-- 旋钮与按钮 -->
+            <circle cx="668" cy="362" r="16" fill="url(#knobG)" stroke="#a89162" stroke-width="1.3"/>
+            <line x1="668" y1="362" x2="668" y2="350" stroke="#8a7447" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="812" cy="362" r="12" fill="url(#knobG)" stroke="#a89162" stroke-width="1.2"/>
+            <line x1="812" y1="362" x2="820" y2="354" stroke="#8a7447" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="638" cy="360" r="4.5" fill="#7fb79a" stroke="#5c9280" stroke-width="1"/>
+            <circle cx="854" cy="360" r="4.5" fill="#d8cdb6" stroke="#a89c84" stroke-width="1"/>
+            <circle cx="622" cy="398" r="3" fill="#b3a68d"/>
+            <circle cx="860" cy="398" r="3" fill="#b3a68d"/>
+          </g>
+
+          <!-- 标注虚线 + 卡片（点选部件时显示） -->
+          <g id="callout">
+            <path id="calloutLine" class="callout-line" d=""/>
+            <g id="calloutBox" class="callout-box">
+              <rect x="150" y="46" width="278" height="76" rx="10" fill="#fffdf7" stroke="#c65b4e" stroke-width="1.3"/>
+              <text id="calloutName" x="166" y="72" font-size="15" fill="#2f2b26" font-family="serif" font-weight="bold"></text>
+              <text id="calloutDesc1" x="166" y="95" font-size="11.5" fill="#595247"></text>
+              <text id="calloutDesc2" x="166" y="113" font-size="11.5" fill="#595247"></text>
+            </g>
+          </g>
+        </svg>
+        <div class="stage-hint">点选部件看说明 · 拖动旋转视角 · 滚轮缩放</div>
+        <div class="stage-angle">方位 / 仰角<br><span id="angleText">15° / 18°</span></div>
+      </div>
+
+      <!-- 控制栏 -->
+      <div class="panel">
+        <div class="legend">
+          <span><i style="background:#7ec9c9"></i>① 现实议题声</span>
+          <span><i style="background:#e0aa4e"></i>② 媒介议程声</span>
+          <span><i style="background:#bcd8f0"></i>③ 公众认知声</span>
+        </div>
+        <div class="issue-picks" id="issuePicks"></div>
+        <div class="panel-row">
+          <button class="pbtn dark" id="toggleBtn">关闭议程设置</button>
+          <button class="pbtn" id="playBtn">播放波形</button>
+          <button class="pbtn" id="resetBtn">复位</button>
+          <button class="pbtn" id="focusBtn">聚焦示波器</button>
+        </div>
+        <div class="meter">
+          <span class="big" id="bigVal">0.70</span>
+          <span class="unit">σ</span>
+          <span class="desc">公众议题显著性（归一化）· <b id="meterDesc">议程设置生效中</b></span>
+        </div>
+        <div class="slider-row">
+          <div class="sblock">
+            <label>媒介报道强度 <b><span id="intVal">70</span>%</b></label>
+            <input type="range" id="intensity" min="0" max="100" value="70">
+          </div>
+          <div class="sblock">
+            <label>议程累积时长 <b><span id="dayVal">14</span> 天</b></label>
+            <input type="range" id="days" min="0" max="30" value="14">
+          </div>
+        </div>
+      </div>
+
+      <!-- 排行 -->
+      <div class="rank-wrap">
+        <div class="rank-title">公众议题显著性排行 <small>切换聚焦议题，看它如何窜升榜首 · 教学模型示意，非真实民调</small></div>
+        <div id="rankList"></div>
+        <div class="note">模型假设"媒介强度 × 累积时长"提升被聚焦议题的显著性并挤压其他议题。真实议程设置还受"导向需求"、既有立场、媒介间共鸣等因素影响。<a href="https://search.bilibili.com/all?keyword=%E5%AF%BC%E5%90%91%E9%9C%80%E8%A6%81%20%E8%AE%AE%E7%A8%8B%E8%AE%BE%E7%BD%AE" target="_blank" rel="noopener">了解"导向需要" ↗</a></div>
+      </div>
+    </div>
+
+    <div class="part-detail" id="partDetail"></div>
+  </div>
+</section>
+
+<section id="theater">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">03</span><h2>理论动画剧场 · 可录制视频</h2><span class="en">Mini Documentary</span></div>
+    <p style="max-width:760px;color:var(--ink-2);font-size:14px;margin-bottom:24px">
+      一段 16 秒的可交互动画短片，演示"一个议题如何登上公众议程榜首"。你可以播放、暂停、重播，还能把实验过程<strong>录制成 WebM 视频</strong>并下载——这就是属于你自己的讲解视频。
+    </p>
+    <div class="theater-shell">
+      <div class="stage"><canvas id="stageCanvas"></canvas></div>
+      <div class="theater-side">
+        <div class="scene-count" id="sceneCount">SCENE 1 / 4</div>
+        <div class="scene-text" id="sceneText"></div>
+        <div class="btn-row">
+          <button class="btn" id="stagePlay">⏸ 暂停</button>
+          <button class="btn ghost" id="stageReplay">↺ 重播</button>
+        </div>
+        <div style="border-top:1px dashed var(--line);padding-top:14px">
+          <div class="btn-row">
+            <button class="btn" id="recBtn">⬤ 开始录制</button>
+          </div>
+          <div class="rec-status" id="recStatus">录制剧场画面为 .webm 视频</div>
+          <video id="recVideo" controls></video>
+          <a class="dl" id="dlLink" style="display:none" download="agenda-setting.webm">↓ 下载视频</a>
+        </div>
+        <div style="font-size:11px;color:var(--ink-3);line-height:1.8">
+          拓展阅读：<a href="https://search.bilibili.com/all?keyword=%E8%AE%AE%E7%A8%8B%E8%AE%BE%E7%BD%AE%E7%90%86%E8%AE%BA%20%E4%BC%A0%E6%92%AD%E5%AD%A6" target="_blank" rel="noopener">在 B 站搜索"议程设置理论"讲解视频 ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 两个层次 ============ -->
+<section id="layers">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><h2>深入：议程设置的两层与演化</h2><span class="en">Two Levels</span></div>
+    <div class="layer-grid">
+      <div class="layer-card" style="--c:var(--media)">
+        <h3><span>1</span>第一层 · 客体议程设置</h3>
+        <div class="sub">OBJECT SALIENCE · "想什么"</div>
+        <svg class="layer-svg" viewBox="0 0 360 120" xmlns="http://www.w3.org/2000/svg">
+          <text x="10" y="34" font-size="12" fill="#8b8272">媒介突出</text>
+          <rect x="86" y="18" width="150" height="26" rx="6" fill="#fbeceb" stroke="#c65b4e"/>
+          <text x="161" y="36" text-anchor="middle" font-size="13" fill="#2f2b26">某议题 A</text>
+          <path d="M240,31 L300,31" stroke="#8b8272" stroke-width="2" marker-end="url(#arrow)"/>
+          <text x="10" y="86" font-size="12" fill="#8b8272">公众认为</text>
+          <rect x="86" y="70" width="210" height="26" rx="6" fill="#eaf3ef" stroke="#3f806e"/>
+          <text x="191" y="88" text-anchor="middle" font-size="13" fill="#2f2b26">"A 是最重要的议题"</text>
+        </svg>
+        <p>媒介通过对议题的选择、强调与重复，影响公众对<strong>议题本身重要性</strong>的排序。这是理论最经典的"赢得关注"阶段。</p>
+      </div>
+      <div class="layer-card" style="--c:var(--public)">
+        <h3><span>2</span>第二层 · 属性议程设置</h3>
+        <div class="sub">ATTRIBUTE SALIENCE · "怎么想"</div>
+        <svg class="layer-svg" viewBox="0 0 360 120" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="180" cy="60" r="34" fill="#eaf3ef" stroke="#3f806e" stroke-width="2"/>
+          <text x="180" y="65" text-anchor="middle" font-size="13" fill="#2f2b26">议题 A</text>
+          <g stroke="#3f806e" stroke-width="1.5">
+            <line x1="180" y1="26" x2="180" y2="8"/><line x1="210" y1="42" x2="228" y2="31"/>
+            <line x1="210" y1="78" x2="228" y2="89"/><line x1="150" y1="78" x2="132" y2="89"/>
+          </g>
+          <text x="180" y="8" text-anchor="middle" font-size="10" fill="#595247">属性1</text>
+          <text x="238" y="32" font-size="10" fill="#595247">属性2</text>
+          <text x="238" y="93" font-size="10" fill="#595247">属性3</text>
+          <text x="132" y="93" font-size="10" fill="#595247">属性4</text>
+        </svg>
+        <p>1997 年由麦库姆斯等提出。媒介不仅让我们关注某对象，还引导我们关注该对象的<strong>特定属性</strong>——它与"框架理论"紧密相连， telling us how to think about it。</p>
+      </div>
+    </div>
+    <div class="evo">
+      <b>新媒体语境下的演化：</b>议程融合（个体把媒介议程与他人议程拼接）、媒介间议程设置（主流媒体与自媒体互相引爆）、网络议程设置（议题与属性形成关联网络）。算法推荐既可能强化议程设置，也可能造成"信息茧房"——这正是本理论在当代最值得讨论的地方。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 小测 ============ -->
+<section id="quiz">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">05</span><h2>巩固小测</h2><span class="en">Check Yourself</span></div>
+    <div class="quiz" id="quizBox"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <h4>关于本页</h4>
+      <p>本页为 Vibe Coding 交互教学演示作品，参考课程案例"降噪耳机三轨声波实验台"的形式制作。所有数值为教学模型示意，不代表真实民调数据。</p>
+      <p style="margin-top:10px">学法：文字讲解 + SVG 示意图 + 可播放/录制动画视频 + 单文件 HTML。用浏览器直接打开即可运行，无需安装。</p>
+    </div>
+    <div>
+      <h4>资料来源</h4>
+      <ul>
+        <li>麦库姆斯 & 肖（1972）《大众传播媒介的议程设置功能》</li>
+        <li>人民网《在5万字采访札记中追忆唐纳德·肖》</li>
+        <li>百度百科"媒介议程"词条</li>
+        <li>郭庆光《传播学教程》相关论述</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+'use strict';
+/* ============ 通用 ============ */
+const $ = s => document.querySelector(s);
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ============ 议题模型 ============ */
+const ISSUES = [
+  {key:'climate', name:'气候',   freq:1.0, color:'#3f806e'},
+  {key:'economy', name:'经济',   freq:1.6, color:'#c65b4e'},
+  {key:'edu',     name:'教育',   freq:2.2, color:'#6f8fb0'},
+  {key:'ent',     name:'娱乐',   freq:2.9, color:'#bb9137'},
+  {key:'tech',    name:'科技',   freq:3.6, color:'#8a6fa8'}
+];
+const state = {
+  focus:'climate', intensity:70, days:14, t:0, playing:!reduceMotion,
+  on:true, rotX:0, rotY:0, scale:1, auto:false, part:null
+};
+function salience(issue,t){
+  const base = 0.16 + 0.05*(0.5+0.5*Math.sin(t*0.6+issue.freq));
+  const k = (state.intensity/100) * (1-Math.exp(-state.days/6));
+  const boost = issue.key===state.focus ? 0.78*k : -0.05*k;
+  return Math.max(0.03, Math.min(1, base+boost));
+}
+
+/* ============ HERO 波形 ============ */
+(function hero(){
+  const cv=$('#heroWave'),ctx=cv.getContext('2d');
+  let w,h;
+  function size(){const r=cv.getBoundingClientRect();const d=Math.min(devicePixelRatio||1,2);
+    w=r.width;h=r.height;cv.width=w*d;cv.height=h*d;ctx.setTransform(d,0,0,d,0,0);}
+  new ResizeObserver(size).observe(cv);size();
+  let t=0;
+  function draw(){
+    if(w){ctx.clearRect(0,0,w,h);
+      const cy=h/2;
+      for(let k=0;k<3;k++){
+        ctx.beginPath();
+        for(let x=0;x<w;x+=2){
+          const e=1-x/w;
+          const y=cy+Math.sin(x*0.035-t*1.6+k*1.4)*h*0.13*e+Math.sin(x*0.012+t)*6*e;
+          x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+        }
+        ctx.strokeStyle=['rgba(111,143,176,.55)','rgba(198,91,78,.6)','rgba(63,128,110,.5)'][k];
+        ctx.lineWidth=1.6;ctx.stroke();
+      }
+      ctx.fillStyle='rgba(139,130,114,.7)';ctx.font='11px serif';
+      ctx.fillText('现实',10,20);ctx.fillText('媒介',10,h-8);
+    }
+    t+=0.016;requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ============ 议程设置实验台（SVG 设备 + 视角交互） ============ */
+(function lab(){
+  const svg=$('#deviceSvg'), stage=$('#deviceStage');
+  const w1=$('#scopeWave1'),w2=$('#scopeWave2'),w3=$('#scopeWave3');
+  const calloutLine=$('#calloutLine'),calloutBox=$('#calloutBox');
+  // 使用全局 state（与剧场动画、salience 共享）
+
+  // 议题按钮
+  const picks=$('#issuePicks');
+  ISSUES.forEach(is=>{
+    const b=document.createElement('button');b.className='pick'+(is.key===state.focus?' on':'');
+    b.innerHTML='<i style="background:'+is.color+'"></i>'+is.name;b.dataset.key=is.key;
+    b.onclick=()=>{state.focus=is.key;
+      document.querySelectorAll('.pick').forEach(p=>p.classList.toggle('on',p.dataset.key===is.key));
+      updateMeter();};
+    picks.appendChild(b);
+  });
+  // 排行 DOM
+  const rankList=$('#rankList');
+  ISSUES.forEach(is=>{
+    const row=document.createElement('div');row.className='rank-row';row.dataset.key=is.key;
+    row.innerHTML='<div class="rank-name">'+is.name+'</div><div class="rank-bar"><div class="rank-fill" style="background:'+is.color+'"></div></div><div class="rank-val">0%</div>';
+    rankList.appendChild(row);
+  });
+
+  function updateMeter(){
+    const s=salience(ISSUES.find(i=>i.key===state.focus),state.t);
+    $('#bigVal').textContent=s.toFixed(2);
+    $('#meterDesc').textContent=state.on?(state.focus==='climate'&&state.intensity<5?'议程设置微弱':(s>0.6?'议程设置显著':'议程设置生效中')):'议程设置已关闭';
+  }
+
+  // ---- 示波器三轨波形：在屏幕坐标系内生成 path ----
+  function wavePath(track){
+    const x0=630,x1=850,mid=[276,299,322][track],amp=[13,13,15][track];
+    let d='';
+    for(let x=x0;x<=x1;x+=2){
+      let y=0;
+      ISSUES.forEach(is=>{
+        let a;
+        if(track===0) a=0.5;                                   // 现实：多议题等幅叠加
+        else if(track===1) a=is.key===state.focus?(state.intensity/100)*0.9:0.06; // 媒介：聚焦单一频率
+        else a=salience(is,state.t)*0.95;                      // 公众：显著性决定振幅
+        if(!state.on && track===1) a=0;
+        y+=Math.sin((x-x0)*0.09*is.freq-state.t*(1.6+is.freq*0.2))*amp*a;
+      });
+      d+=(x===x0?'M':'L')+x.toFixed(1)+','+(mid+y).toFixed(1)+' ';
+    }
+    return d;
+  }
+
+  function updateRank(){
+    const scored=ISSUES.map(is=>({is,s:salience(is,state.t)})).sort((a,b)=>b.s-a.s);
+    scored.forEach((o,idx)=>{
+      const row=rankList.querySelector('[data-key="'+o.is.key+'"]');
+      row.style.order=idx;row.classList.toggle('lead',idx===0);
+      row.querySelector('.rank-fill').style.width=(o.s*100)+'%';
+      row.querySelector('.rank-val').textContent=Math.round(o.s*100)+'%';
+    });
+  }
+
+  function frame(){
+    if(state.playing)state.t+=0.016;
+    w1.setAttribute('d',wavePath(0));w2.setAttribute('d',wavePath(1));w3.setAttribute('d',wavePath(2));
+    updateRank();if(state.playing)updateMeter();
+    if(state.auto){state.rotY+=0.25;applyTransform();}
+    requestAnimationFrame(frame);
+  }
+
+  // ---- 视角变换 ----
+  function applyTransform(){
+    svg.style.transform='perspective(1100px) rotateX('+state.rotX+'deg) rotateY('+state.rotY+'deg) scale('+state.scale+')';
+    $('#angleText').textContent=Math.round(Math.abs(state.rotY))+'° / '+Math.round(Math.abs(state.rotX))+'°';
+  }
+  // 预设视角
+  const views={default:[0,0,1],front:[0,0,1.06],side:[0,-32,1],top:[26,0,.92],close:[0,0,1.45]};
+  document.querySelectorAll('.vbtn[data-view]').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('.vbtn[data-view]').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    const [rx,ry,sc]=views[b.dataset.view];
+    state.rotX=rx;state.rotY=ry;state.scale=sc;state.auto=false;$('#autoRotate').classList.remove('on');
+    applyTransform();
+  });
+  $('#autoRotate').onclick=()=>{state.auto=!state.auto;$('#autoRotate').classList.toggle('on',state.auto);};
+  // 拖动旋转
+  let drag=null;
+  stage.addEventListener('pointerdown',e=>{
+    if(e.target.closest('.svg-part'))return;
+    drag={x:e.clientX,y:e.clientY,rx:state.rotX,ry:state.rotY};stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener('pointermove',e=>{
+    if(!drag)return;
+    state.rotY=Math.max(-45,Math.min(45,drag.ry+(e.clientX-drag.x)*0.22));
+    state.rotX=Math.max(-22,Math.min(30,drag.rx-(e.clientY-drag.y)*0.18));
+    state.auto=false;$('#autoRotate').classList.remove('on');applyTransform();
+  });
+  stage.addEventListener('pointerup',()=>drag=null);
+  stage.addEventListener('pointercancel',()=>drag=null);
+  stage.addEventListener('wheel',e=>{
+    e.preventDefault();
+    state.scale=Math.max(.7,Math.min(1.8,state.scale-e.deltaY*0.001));applyTransform();
+  },{passive:false});
+
+  // ---- 部件点选：高亮 + 虚线标注 ----
+  const info={
+    ear:['公众的耳朵','接收三轨叠加后的声音，形成对"什么', '事重要"的判断——即公众议程。'],
+    cable:['传导通道','现实世界的议题信号经由媒介的选择与', '放大后，传递进公众的认知。'],
+    scope:['媒介议程放大器','媒介通过把关、强调与重复，把某些议题', '的"音量"调高，制造显著性。']
+  };
+  document.querySelectorAll('.svg-part').forEach(g=>g.onclick=()=>{
+    document.querySelectorAll('.svg-part').forEach(x=>x.classList.remove('sel'));
+    g.classList.add('sel');state.part=g.dataset.part;
+    const d=info[g.dataset.part];
+    $('#calloutName').textContent=d[0];$('#calloutDesc1').textContent=d[1];$('#calloutDesc2').textContent=d[2];
+    // 虚线从部件锚点连到说明卡（卡片固定在左上 x=150..428,y=46..122）
+    const ax=+g.dataset.ax,ay=+g.dataset.ay,tx=290,ty=122;
+    calloutLine.setAttribute('d','M '+ax+' '+ay+' C '+((ax+tx)/2)+' '+ay+' '+((ax+tx)/2)+' '+ty+' '+tx+' '+ty);
+    calloutLine.classList.add('show');calloutBox.classList.add('show');
+    $('#partDetail').innerHTML='<b>'+d[0]+'：</b>'+d[1]+d[2].replace('——','——').replace('"','"');
+  });
+
+  // ---- 控件 ----
+  $('#intensity').oninput=e=>{state.intensity=+e.target.value;$('#intVal').textContent=state.intensity;updateMeter();};
+  $('#days').oninput=e=>{state.days=+e.target.value;$('#dayVal').textContent=state.days;updateMeter();};
+  $('#toggleBtn').onclick=e=>{state.on=!state.on;e.target.textContent=state.on?'关闭议程设置':'开启议程设置';
+    e.target.classList.toggle('danger',!state.on);e.target.classList.toggle('dark',state.on);updateMeter();};
+  $('#playBtn').onclick=e=>{state.playing=!state.playing;e.target.textContent=state.playing?'播放波形':'暂停波形';};
+  $('#resetBtn').onclick=()=>{
+    state.intensity=70;state.days=14;state.focus='climate';state.t=0;state.on=true;state.rotX=0;state.rotY=0;state.scale=1;state.auto=false;
+    $('#intensity').value=70;$('#days').value=14;$('#intVal').textContent=70;$('#dayVal').textContent=14;
+    document.querySelectorAll('.pick').forEach(p=>p.classList.toggle('on',p.dataset.key==='climate'));
+    document.querySelectorAll('.vbtn[data-view]').forEach((x,i)=>x.classList.toggle('on',i===0));
+    $('#autoRotate').classList.remove('on');$('#toggleBtn').textContent='关闭议程设置';
+    $('#toggleBtn').classList.add('dark');$('#toggleBtn').classList.remove('danger');
+    document.querySelectorAll('.svg-part').forEach(x=>x.classList.remove('sel'));
+    calloutLine.classList.remove('show');calloutBox.classList.remove('show');
+    applyTransform();updateMeter();
+  };
+  $('#focusBtn').onclick=()=>{
+    document.querySelectorAll('.vbtn[data-view]').forEach(x=>x.classList.remove('on'));
+    state.rotX=0;state.rotY=0;state.scale=1.45;applyTransform();
+  };
+  $('#partDetail').innerHTML='<b>提示：</b>点击左上角的耳机、线缆或示波器，可以查看该部件在议程设置过程中的作用；虚线会始终指向对应部件。';
+  applyTransform();frame();
+})();
+
+/* ============ 动画剧场 ============ */
+let stageStream=null;
+(function theater(){
+  const cv=$('#stageCanvas'),ctx=cv.getContext('2d');
+  let w,h,playing=!reduceMotion,tGlobal=0,last=performance.now();
+  const DUR=16;
+  function size(){const r=cv.getBoundingClientRect();const d=Math.min(devicePixelRatio||1,2);
+    w=r.width;h=r.height;cv.width=w*d;cv.height=h*d;ctx.setTransform(d,0,0,d,0,0);}
+  new ResizeObserver(size).observe(cv);size();
+
+  const scenes=[
+    {at:0,  text:'场景一 · 嘈杂的现实：无数议题同时存在，公众注意力分散，没有明确焦点。'},
+    {at:4,  text:'场景二 · 媒介介入：聚光灯打向其中一个议题，报道开始集中、重复、占据版面。'},
+    {at:8,  text:'场景三 · 显著性上升：被聚焦的议题在公众认知中迅速变大，其他议题相对缩小。'},
+    {at:12, text:'场景四 · 议程形成：公众认为"最重要的议题"已经产生——媒介设置了议程。'}
+  ];
+  function sceneIdx(t){let i=0;scenes.forEach((s,k)=>{if(t>=s.at)i=k;});return i;}
+
+  function draw(t){
+    if(!w)return;
+    ctx.clearRect(0,0,w,h);
+    // 背景网格
+    ctx.strokeStyle='rgba(160,145,110,.13)';ctx.lineWidth=1;
+    for(let x=0;x<w;x+=26){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
+    for(let y=0;y<h;y+=26){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+    ctx.fillStyle='#8b8272';ctx.font='11px sans-serif';
+    ctx.fillText('现实世界 / 公众认知空间',12,20);
+
+    const cx=w/2,cy=h/2+12;
+    // 聚光灯（t>=4）
+    if(t>=4){
+      const a=Math.min(1,(t-4)/2);
+      ctx.beginPath();ctx.moveTo(cx,0);ctx.lineTo(cx-95*a,h);ctx.lineTo(cx+95*a,h);ctx.closePath();
+      const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(198,91,78,'+(0.22*a)+')');
+      g.addColorStop(1,'rgba(198,91,78,0)');ctx.fillStyle=g;ctx.fill();
+      ctx.fillStyle='rgba(198,91,78,'+a+')';ctx.font='12px sans-serif';ctx.fillText('媒介聚光灯',cx-34,h-12);
+    }
+    // 议题气泡
+    ISSUES.forEach((is,i)=>{
+      const ang=(i/ISSUES.length)*Math.PI*2 + t*0.25;
+      const baseR=Math.min(w,h)*0.075;
+      const dist=Math.min(w,h)*0.27;
+      let r=baseR;
+      if(is.key===state.focus){
+        const grow=Math.max(0,Math.min(1,(t-4)/9));
+        r=baseR*(1+1.45*grow);
+      }else if(t>=8){
+        r=baseR*0.72;
+      }
+      const x=cx+Math.cos(ang)*dist*(is.key===state.focus?0.35:1);
+      const y=cy+Math.sin(ang)*dist*0.7*(is.key===state.focus?0.35:1);
+      ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+      ctx.fillStyle=is.color+'22';ctx.fill();
+      ctx.strokeStyle=is.color;ctx.lineWidth=is.key===state.focus?2.5:1.5;ctx.stroke();
+      ctx.fillStyle=is.color;ctx.font='600 13px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText(is.name,x,y);ctx.textAlign='left';ctx.textBaseline='alphabetic';
+      if(is.key===state.focus&&t>=11){
+        ctx.fillStyle='#2f2b26';ctx.font='600 13px serif';ctx.textAlign='center';
+        ctx.fillText('★ 公众眼中"最重要"',x,y+r+20);ctx.textAlign='left';
+      }
+    });
+    // 进度条
+    ctx.fillStyle='rgba(139,130,114,.25)';ctx.fillRect(0,h-4,w,4);
+    ctx.fillStyle='#bb9137';ctx.fillRect(0,h-4,w*(t/DUR),4);
+  }
+
+  function updateScene(){
+    const i=sceneIdx(tGlobal);
+    $('#sceneCount').textContent='SCENE '+(i+1)+' / 4';
+    $('#sceneText').textContent=scenes[i].text;
+  }
+  function loop(now){
+    const dt=Math.min(0.05,(now-last)/1000);last=now;
+    if(playing){tGlobal+=dt;if(tGlobal>DUR)tGlobal=0;}
+    draw(tGlobal);updateScene();requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  $('#stagePlay').onclick=e=>{playing=!playing;e.target.textContent=playing?'⏸ 暂停':'▶ 播放';};
+  $('#stageReplay').onclick=()=>{tGlobal=0;};
+
+  // 录制
+  const recBtn=$('#recBtn'),recStatus=$('#recStatus'),recVideo=$('#recVideo'),dlLink=$('#dlLink');
+  let recorder,chunks=[],recording=false;
+  recBtn.onclick=()=>{
+    if(!window.MediaRecorder||!cv.captureStream){recStatus.textContent='当前浏览器不支持屏幕录制，请使用 Chrome/Edge。';return;}
+    if(!recording){
+      stageStream=cv.captureStream(30);
+      try{recorder=new MediaRecorder(stageStream,{mimeType:'video/webm;codecs=vp9'});}
+      catch(e){recorder=new MediaRecorder(stageStream);}
+      chunks=[];
+      recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+      recorder.onstop=()=>{
+        const blob=new Blob(chunks,{type:'video/webm'});
+        const url=URL.createObjectURL(blob);
+        recVideo.src=url;recVideo.style.display='block';dlLink.href=url;dlLink.style.display='inline-block';
+        recStatus.textContent='录制完成！可播放或下载（'+Math.round(blob.size/1024)+' KB）';
+      };
+      recorder.start();recording=true;tGlobal=0;playing=true;
+      recBtn.textContent='■ 停止录制';recStatus.textContent='● 录制中……';
+    }else{
+      recorder.stop();recording=false;recBtn.textContent='⬤ 开始录制';
+      if(stageStream)stageStream.getTracks().forEach(t=>t.stop());
+    }
+  };
+})();
+
+/* ============ 小测 ============ */
+(function quiz(){
+  const data=[
+    {q:'议程设置理论最核心的观点是？',opts:['媒介决定人们对事件的全部看法','媒介不能决定怎么想，但能决定想什么','媒介完全无力影响公众','公众决定媒介报道什么'],a:1,
+     e:'科恩的经典表述：媒介在告诉人们"怎么想"上未必成功，但在告诉他们"想什么"上极为成功。理论关注的是认知层面的显著性转移。'},
+    {q:'1968 年奠定该理论的实证研究发生在？',opts:['纽约','洛杉矶','北卡罗来纳州教堂山镇','芝加哥'],a:2,
+     e:'麦库姆斯与肖在 1968 年大选期间于北卡罗来纳州教堂山镇（Chapel Hill）开展调查，比较媒介议程与选民议程，1972 年发表成果。'},
+    {q:'"媒介不仅让我们关注某议题，还影响我们关注它的哪些属性"属于？',opts:['第一层客体议程设置','第二层属性议程设置','沉默的螺旋','知沟理论'],a:1,
+     e:'这正是 1997 年前后提出的"属性议程设置"（第二层），强调媒介对"对象属性显著性"的影响，与框架理论密切相关。'}
+  ];
+  const box=$('#quizBox');
+  data.forEach((d,qi)=>{
+    const el=document.createElement('div');el.className='q';
+    el.innerHTML='<h3>'+(qi+1)+'. '+d.q+'</h3><div class="opts"></div><div class="expl">'+d.e+'</div>';
+    const opts=el.querySelector('.opts');
+    d.opts.forEach((o,i)=>{
+      const b=document.createElement('button');b.className='opt';b.textContent=String.fromCharCode(65+i)+'. '+o;
+      b.onclick=()=>{
+        if(b.classList.contains('right')||b.classList.contains('wrong'))return;
+        opts.querySelectorAll('.opt').forEach((x,j)=>{if(j===d.a)x.classList.add('right');});
+        if(i!==d.a)b.classList.add('wrong');
+        el.querySelector('.expl').classList.add('show');
+      };
+      opts.appendChild(b);
+    });
+    box.appendChild(el);
+  });
+})();
+</script>
+</body>
+</html>
